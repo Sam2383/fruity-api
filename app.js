@@ -1,0 +1,20 @@
+const express = require('express')
+const app = express()
+
+app.use(express.json())
+
+const logger = require("./logger")
+
+const { fruitRouter }  = require('./routes/fruits')
+
+app.use(logger)
+
+app.use("/fruits", fruitRouter)
+
+
+module.exports = {
+  app,
+
+}
+
+
